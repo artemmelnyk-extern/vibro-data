@@ -35,8 +35,8 @@ the spin axis is aligned with Y.
 Averaged spectra show the rotation peak at ~0.8 Hz plus consistent structural
 peaks near 13, 25 and 37 Hz on all four sensors.
 
-> Instrumentation caveat: −288 deg/s exceeds a ±250 dps gyro full scale. Verify
-> the configured range before using the rate quantitatively.
+The gyro full scale is ±2000 dps (see the [hardware table](../README.md#hardware)),
+so −288 deg/s is well inside range and not clipped.
 
 ## Logger timing
 
