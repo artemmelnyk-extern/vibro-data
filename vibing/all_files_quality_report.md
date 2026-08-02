@@ -1,4 +1,4 @@
-# Combined data-quality report: /home/artem/Documents/F2.0T/VIBRO/vibing-3/vibing
+# Combined data-quality report: `vibing/`
 
 Status represents data freshness when `STATUS_REG` was read. A `00` record is stale/not-new, not automatically a sensor failure.
 
