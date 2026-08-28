@@ -56,6 +56,37 @@ Numbering is historical and has a gap at 3 — no capture was ever called
 "Recorded" is the sum of per-file durations; the remainder is logger dead time
 between files. The circular runs have per-run READMEs with their findings.
 
+## real-data/ (MAX32630 logger runs)
+
+[`real-data/`](real-data) holds captures from the MAX32630FTHR logger (CSVs
+directly in `real-data/vibing-<run>/`, same format; sensor 1 absent — hardware
+init failure). Two firmware behaviours appear: the **old 2:2:1 poll**
+(sensors 2/4 ≈ 86–88 Hz with 8–10 % stale, sensor 3 ≈ 40 Hz, 3.5 s files,
+Nyquist ~44 Hz — resolves the rig's 15–20 Hz resonance) and a **newer
+balanced mode** (all sensors ≈ 35 Hz, 0 % stale, 7.9 s files, Nyquist ~18 Hz —
+misses the resonance; the newer firmware boots in 2:2:1 and switches over at
+an unpredictable moment, 29–210 s in). Analysis figures for each kept run are
+in `real-data/<run>-plots-all/`.
+
+Kept runs: `vibing` and `vibing-734` (noise baselines, one per firmware),
+`vibing-702`, `vibing-725`, `vibing-748` (2:2:1 motion runs — bursts, steady
+excitation, 89-min endurance), `vibing-695` (extra 2:2:1 averaging mass),
+`vibing-719` and `vibing-757` (balanced-mode motion runs).
+
+### Removed runs (2026-08-28)
+
+Deleted locally as non-representative — all remain recoverable from git
+history. None added a regime the kept runs don't cover better:
+
+| run | size | why removed |
+|---|---|---|
+| `vibing-694` | 7 files, ~0.5 min | smoke test, no content |
+| `vibing-704` | 17 files, 1.0 min | smoke test, no motion |
+| `vibing-709` | 51 files, 3.1 min | brief test, 10 % weak activity |
+| `vibing-710` | 21 files, 1.3 min | machine-on check, too short for PSD averaging |
+| `vibing-718` | 87 files, 8.8 min | newer-firmware test; `719`/`757` cover the regime better |
+| `vibing-724` | 25 files, 1.5 min | handling test — gyro wiggle only, no vibration |
+
 ## Known logger behaviour
 
 Two effects are visible in every run and are properties of the logger, not of
